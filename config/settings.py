@@ -39,7 +39,12 @@ INSTALLED_APPS = [
     # apps
     'main.apps.MainConfig',
     'users.apps.UsersConfig',
+
+    # packages
+    'cities_light',
 ]
+
+CITIES_LIGHT_INCLUDE_COUNTRIES = ['ALL']
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
