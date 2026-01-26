@@ -38,5 +38,45 @@ class RegisterView(View):
                 login(request, user)
                 eskiz.send_sms(user.phone_number, "Bu Eskiz dan test", from_whom='4546', callback_url=None)
                 print(code)
-                return redirect('/register-confirm/')
+                return redirect('register-confirm')
         return self.get(request)
+
+
+class RegisterConfirmView(View):
+    def get(self, request):
+        if request.user.is_authenticated:
+            return render(request, 'register-confirm.html')
+        return redirect('register')
+
+    def post(self, request):
+        if request.user.is_authenticated:
+            user = request.user
+
+            if user.confirmation_code == request.POST.get('confirmation_code'):
+                user.confirmed = True
+                user.save()
+                return redirect('login')
+            else:
+                return self.get(request)
+        return redirect('register')
+
+
+class LoginView(View):
+    def get(self, request):
+        return render(request, 'login.html')
+
+    def post(self, request):
+        user = authenticate(
+            username=request.POST.get('username'),
+            password=request.POST.get('password')
+        )
+
+        if user is not None:
+            login(request, user)
+            return redirect('home')
+        return self.get(request)
+
+
+def logout_view(request):
+    logout(request)
+    return redirect('home')

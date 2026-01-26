@@ -28,15 +28,13 @@ class Category(models.Model):
         return self.name
 
 
-def subcategory_image_path(instance, filename):
-    return f"images/{instance.category.slug}/sub-category/{filename}"
 
 
 class SubCategory(models.Model):
     name = models.CharField(max_length=100)
     slug = models.SlugField(max_length=100, unique=True, blank=True, null=True)
     category = models.ForeignKey(Category, on_delete=models.CASCADE)
-    image = models.ImageField(upload_to=subcategory_image_path, blank=True, null=True)
+    image = models.ImageField(upload_to='images/sub-categories/', blank=True, null=True)
 
     def save(self, *args, **kwargs):
         if not self.slug:
@@ -99,12 +97,8 @@ class Product(models.Model):
         return self.name
 
 
-def media_image_path(instance, filename):
-    return f"images/{instance.product.slug}/media/{filename}"
-
-
 class Media(models.Model):
-    image = models.ImageField(upload_to='media/')
+    image = models.ImageField(upload_to='media/products/')
     main = models.BooleanField(default=False)
     product = models.ForeignKey(Product, on_delete=models.CASCADE)
 
